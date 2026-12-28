@@ -145,6 +145,18 @@ void CPlayerCoreFactory::GetPlayers(const CFileItem& item, std::vector<std::stri
   for (auto& rule : m_vecCoreSelectionRules)
     rule->GetPlayers(item, validPlayers, players);
 
+  // Deduplicate players while preserving first-occurrence priority
+  {
+    std::vector<std::string> deduped;
+    deduped.reserve(players.size());
+    for (auto& player : players)
+    {
+      if (std::find(deduped.begin(), deduped.end(), player) == deduped.end())
+        deduped.push_back(std::move(player));
+    }
+    players = std::move(deduped);
+  }
+
   CLog::Log(LOGDEBUG, "CPlayerCoreFactory::GetPlayers: matched {0} rules with players", players.size());
 
   // Process defaults
