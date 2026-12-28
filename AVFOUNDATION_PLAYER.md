@@ -28,6 +28,31 @@ This branch adds a native Objective-C++ `IPlayer` backend (`CAVFoundationPlayer`
 | `avfoundation.license_json_path` | Optional dot-separated JSON path to the base64 CKC response. |
 | `avfoundation.cid_mode` | `"stripped"` (default, strips `skd://` with fallback to full URI) or `"full"`. |
 
+## Quick Add-on Example
+
+```python
+import json
+import xbmc
+import xbmcgui
+
+if xbmc.getCondVisibility('System.HasAVFoundationPlayer'):
+    li = xbmcgui.ListItem(path=hls_manifest_url)
+    li.setProperty('avfoundation.enabled', 'true')
+    li.setProperty('avfoundation.drm_mode', 'fairplay')
+    li.setProperty('avfoundation.license_url', license_server_url)
+    li.setProperty('avfoundation.cert_b64', app_cert_base64)
+    li.setProperty('avfoundation.headers', json.dumps({'User-Agent': 'MyAddon/1.0'}))
+    xbmc.Player().play(hls_manifest_url, li)
+```
+
+## Installing the Prebuilt macOS `.dmg`
+
+1. Download the latest `.dmg` from the [Releases](https://github.com/himanshukadian/xbmc/releases) page and drag `Kodi.app` to `/Applications`.
+2. Because the community build is not notarized with an Apple Developer ID, clear the macOS quarantine attribute before launching:
+   ```bash
+   xattr -cr /Applications/Kodi.app
+   ```
+
 ## Building on macOS (Apple Silicon)
 
 ```bash

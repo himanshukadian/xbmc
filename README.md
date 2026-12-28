@@ -1,3 +1,11 @@
+> **Fork Notice — Native macOS `AVFoundationPlayer` Core**
+>
+> This fork of Kodi (`21.3-Omega`) adds a built-in Objective-C++ `IPlayer` backend (`CAVFoundationPlayer`) for macOS (`TARGET_DARWIN_OSX`) using Apple's official `AVFoundation` (`AVPlayer`, `AVPlayerLayer`, `AVContentKeySession`) and `QuartzCore` frameworks.
+>
+> - **Documentation & Add-on Integration:** [AVFOUNDATION_PLAYER.md](AVFOUNDATION_PLAYER.md)
+> - **Prebuilt macOS (Apple Silicon) `.dmg`:** [Releases (`v21.3-avfoundation-1`)](https://github.com/himanshukadian/xbmc/releases/tag/v21.3-avfoundation-1)
+> - **First Launch (Unsigned Build):** Drag `Kodi.app` into `/Applications`, then run `xattr -cr /Applications/Kodi.app` in Terminal before opening.
+
 ![Kodi Logo](docs/resources/banner.png)
 
 <p align="center">
