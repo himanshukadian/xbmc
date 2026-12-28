@@ -17,6 +17,7 @@ $(PLATFORM): $(DEPS) | $(TARBALLS_LOCATION)/$(ARCHIVE).$(HASH_TYPE)
 	cd $(PLATFORM); $(ARCHIVE_TOOL) $(ARCHIVE_TOOL_FLAGS) $(TARBALLS_LOCATION)/$(ARCHIVE)
 	cd $(PLATFORM); patch -p1 -i ../01-all-disable_tests.patch
 	cd $(PLATFORM); patch -p1 -i ../02-all-static_only.patch
+	cd $(PLATFORM); sed -i '' 's/defined(MACOS) || defined(TARGET_OS_MAC)/defined(MACOS)/' zutil.h
 ifeq ($(OS),android)
 	cd $(PLATFORM); patch -p1 -i ../03-android-fix_gz_intmax.patch
 endif
