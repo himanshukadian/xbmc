@@ -1934,6 +1934,7 @@ const infomap system_labels[] = {
     {"cansuspend", SYSTEM_CAN_SUSPEND},
     {"canhibernate", SYSTEM_CAN_HIBERNATE},
     {"canreboot", SYSTEM_CAN_REBOOT},
+    {"hasavfoundationplayer", SYSTEM_HAS_AVFOUNDATION_PLAYER},
     {"screensaveractive", SYSTEM_SCREENSAVER_ACTIVE},
     {"dpmsactive", SYSTEM_DPMS_ACTIVE},
     {"cputemperature", SYSTEM_CPU_TEMPERATURE}, // labels from here

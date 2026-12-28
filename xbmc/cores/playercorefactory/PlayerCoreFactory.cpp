@@ -126,6 +126,21 @@ void CPlayerCoreFactory::GetPlayers(const CFileItem& item, std::vector<std::stri
   std::vector<std::string>validPlayers;
   GetPlayers(validPlayers);
 
+#if defined(TARGET_DARWIN_OSX)
+  // Auto-select native AVFoundationPlayer when an addon requests it via ListItem properties
+  if (StringUtils::EqualsNoCase(item.GetProperty("avfoundation.enabled").asString(), "true") ||
+      !item.GetProperty("avfoundation.license_url").empty() ||
+      !item.GetProperty("avfoundation.drm_mode").empty())
+  {
+    if (std::find(validPlayers.cbegin(), validPlayers.cend(), "AVFoundationPlayer") !=
+        validPlayers.cend())
+    {
+      CLog::Log(LOGDEBUG, "CPlayerCoreFactory::GetPlayers: prioritizing AVFoundationPlayer");
+      players.emplace_back("AVFoundationPlayer");
+    }
+  }
+#endif
+
   // Process rules
   for (auto& rule : m_vecCoreSelectionRules)
     rule->GetPlayers(item, validPlayers, players);
@@ -371,6 +386,14 @@ bool CPlayerCoreFactory::LoadConfiguration(const std::string &file, bool clear)
 
     auto retroPlayer = std::make_unique<CPlayerCoreConfig>("RetroPlayer", "game", nullptr);
     m_vecPlayerConfigs.emplace_back(std::move(retroPlayer));
+
+#if defined(TARGET_DARWIN_OSX)
+    auto avFoundationPlayer =
+        std::make_unique<CPlayerCoreConfig>("AVFoundationPlayer", "avfoundation", nullptr);
+    avFoundationPlayer->m_bPlaysAudio = true;
+    avFoundationPlayer->m_bPlaysVideo = true;
+    m_vecPlayerConfigs.emplace_back(std::move(avFoundationPlayer));
+#endif
   }
 
   if (StringUtils::CompareNoCase(pConfig->Value(), "playercorefactory") != 0)
@@ -397,6 +420,10 @@ bool CPlayerCoreFactory::LoadConfiguration(const std::string &file, bool clear)
         internaltype = "music";
       else if (type == "externalplayer")
         internaltype = "external";
+#if defined(TARGET_DARWIN_OSX)
+      else if (type == "avfoundationplayer")
+        internaltype = "avfoundation";
+#endif
 
       int count = 0;
       std::string playername = name;
